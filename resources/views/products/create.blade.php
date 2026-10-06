@@ -1,152 +1,220 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Tambah Produk
-            </h2>
 
-            <p class="mt-1 text-sm text-gray-500">
-                Tambahkan produk baru ke bisnis kamu.
-            </p>
-        </div>
-    </x-slot>
+<x-slot name="header">
+    <div>
+        <h2 class="text-xl font-bold tracking-tight text-gray-800">
+            Tambah Produk
+        </h2>
 
-    <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+        <p class="mt-1 text-sm text-gray-500">
+            Tambahkan produk baru ke bisnis kamu.
+        </p>
+    </div>
+</x-slot>
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6">
+<div class="relative min-h-screen overflow-hidden bg-gray-50 py-8 sm:py-10">
 
-                    {{-- Validation Errors --}}
-                    @if ($errors->any())
-                        <div class="mb-6 p-4 bg-red-100 text-red-800 rounded-md">
-                            <ul class="list-disc list-inside">
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
+    {{-- Emerald Glow --}}
+    <div class="pointer-events-none absolute -left-32 -top-24 h-72 w-72 rounded-full bg-emerald-100/50 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-32 top-40 h-72 w-72 rounded-full bg-green-100/40 blur-3xl"></div>
 
-                    <form
-                        method="POST"
-                        action="{{ route('products.store') }}"
-                        enctype="multipart/form-data"
-                        class="space-y-6"
-                    >
-                        @csrf
+    <div class="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
 
-                        {{-- Nama Produk --}}
-                        <div>
-                            <label
-                                for="name"
-                                class="block text-sm font-medium text-gray-700"
-                            >
-                                Nama Produk
-                            </label>
+        {{-- Validation Errors --}}
+        @if ($errors->any())
+            <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-5">
+                <div class="flex gap-3">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-100 text-red-600">
+                        !
+                    </div>
 
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                value="{{ old('name') }}"
-                                required
-                                autofocus
-                                class="mt-1 block w-full rounded-md border-gray-300"
-                            >
-                        </div>
+                    <div>
+                        <p class="text-sm font-semibold text-red-800">
+                            Terdapat kesalahan pada formulir
+                        </p>
 
-                        {{-- Kategori --}}
-                        <div>
-                            <label
-                                for="category_id"
-                                class="block text-sm font-medium text-gray-700"
-                            >
-                                Kategori
-                            </label>
+                        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-red-700">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        @endif
 
-                            <select
-                                id="category_id"
-                                name="category_id"
-                                required
-                                class="mt-1 block w-full rounded-md border-gray-300"
-                            >
-                                <option value="">
-                                    -- Pilih Kategori --
+        {{-- Main Card --}}
+        <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+
+            {{-- Card Header --}}
+            <div class="border-b border-gray-100 bg-gradient-to-r from-emerald-50/80 to-white px-6 py-5 sm:px-8">
+                <div class="flex items-center gap-3">
+
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                        <svg
+                            class="h-5 w-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 4v16m8-8H4"
+                            />
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900">
+                            Informasi Produk
+                        </h3>
+
+                        <p class="text-sm text-gray-500">
+                            Lengkapi informasi produk di bawah ini.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+
+                <form
+                    method="POST"
+                    action="{{ route('products.store') }}"
+                    enctype="multipart/form-data"
+                    class="space-y-6"
+                >
+                    @csrf
+
+                    {{-- Nama Produk --}}
+                    <div>
+                        <label
+                            for="name"
+                            class="mb-2 block text-sm font-semibold text-gray-700"
+                        >
+                            Nama Produk
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="{{ old('name') }}"
+                            required
+                            autofocus
+                            placeholder="Contoh: Kopi Susu Gula Aren"
+                            class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
+                        >
+                    </div>
+
+                    {{-- Kategori --}}
+                    <div>
+                        <label
+                            for="category_id"
+                            class="mb-2 block text-sm font-semibold text-gray-700"
+                        >
+                            Kategori
+                        </label>
+
+                        <select
+                            id="category_id"
+                            name="category_id"
+                            required
+                            class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
+                        >
+                            <option value="">
+                                -- Pilih Kategori --
+                            </option>
+
+                            @foreach ($categories as $category)
+                                <option
+                                    value="{{ $category->id }}"
+                                    @selected(old('category_id') == $category->id)
+                                >
+                                    {{ $category->name }}
                                 </option>
+                            @endforeach
+                        </select>
 
-                                @foreach ($categories as $category)
-                                    <option
-                                        value="{{ $category->id }}"
-                                        @selected(old('category_id') == $category->id)
-                                    >
-                                        {{ $category->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-
-                            @if ($categories->isEmpty())
-                                <p class="mt-2 text-sm text-red-600">
+                        @if ($categories->isEmpty())
+                            <div class="mt-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3">
+                                <p class="text-sm font-medium text-red-700">
                                     Belum ada kategori.
+                                </p>
+
+                                <p class="mt-0.5 text-sm text-red-600">
                                     Silakan buat kategori terlebih dahulu.
                                 </p>
-                            @endif
-                        </div>
+                            </div>
+                        @endif
+                    </div>
 
-                        {{-- Gambar Produk --}}
-                        <div>
-                            <label
-                                for="image"
-                                class="block text-sm font-medium text-gray-700"
-                            >
-                                Gambar Produk
-                            </label>
+                    {{-- Gambar Produk --}}
+                    <div>
+                        <label
+                            for="image"
+                            class="mb-2 block text-sm font-semibold text-gray-700"
+                        >
+                            Gambar Produk
+                        </label>
 
+                        <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 transition hover:border-emerald-300 hover:bg-emerald-50/30">
                             <input
                                 type="file"
                                 id="image"
                                 name="image"
                                 accept=".jpg,.jpeg,.png,.webp"
-                                class="mt-1 block w-full text-sm text-gray-700"
+                                class="block w-full text-sm text-gray-700 file:mr-4 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-emerald-700 hover:file:bg-emerald-100"
                             >
 
-                            <p class="mt-1 text-sm text-gray-500">
+                            <p class="mt-2 text-xs text-gray-500">
                                 JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
                             </p>
                         </div>
+                    </div>
 
-                        {{-- SKU --}}
+                    {{-- SKU --}}
+                    <div>
+                        <label
+                            for="sku"
+                            class="mb-2 block text-sm font-semibold text-gray-700"
+                        >
+                            SKU
+                        </label>
+
+                        <input
+                            type="text"
+                            id="sku"
+                            name="sku"
+                            value="{{ old('sku') }}"
+                            placeholder="Contoh: KOP-001"
+                            class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
+                        >
+
+                        <p class="mt-1.5 text-xs text-gray-500">
+                            Boleh dikosongkan jika bisnis tidak menggunakan SKU.
+                        </p>
+                    </div>
+
+                    {{-- Harga --}}
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
                         <div>
                             <label
-                                for="sku"
-                                class="block text-sm font-medium text-gray-700"
+                                for="price"
+                                class="mb-2 block text-sm font-semibold text-gray-700"
                             >
-                                SKU
+                                Harga Jual
                             </label>
 
-                            <input
-                                type="text"
-                                id="sku"
-                                name="sku"
-                                value="{{ old('sku') }}"
-                                class="mt-1 block w-full rounded-md border-gray-300"
-                            >
-
-                            <p class="mt-1 text-sm text-gray-500">
-                                Boleh dikosongkan jika bisnis tidak menggunakan SKU.
-                            </p>
-                        </div>
-
-                        {{-- Harga --}}
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-                            <div>
-                                <label
-                                    for="price"
-                                    class="block text-sm font-medium text-gray-700"
-                                >
-                                    Harga Jual
-                                </label>
+                            <div class="relative">
+                                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-medium text-gray-400">
+                                    Rp
+                                </span>
 
                                 <input
                                     type="number"
@@ -156,17 +224,23 @@
                                     min="0"
                                     step="0.01"
                                     required
-                                    class="mt-1 block w-full rounded-md border-gray-300"
+                                    class="block w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-11 pr-4 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
                                 >
                             </div>
+                        </div>
 
-                            <div>
-                                <label
-                                    for="cost_price"
-                                    class="block text-sm font-medium text-gray-700"
-                                >
-                                    Harga Modal
-                                </label>
+                        <div>
+                            <label
+                                for="cost_price"
+                                class="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                Harga Modal
+                            </label>
+
+                            <div class="relative">
+                                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-medium text-gray-400">
+                                    Rp
+                                </span>
 
                                 <input
                                     type="number"
@@ -175,83 +249,91 @@
                                     value="{{ old('cost_price') }}"
                                     min="0"
                                     step="0.01"
-                                    class="mt-1 block w-full rounded-md border-gray-300"
+                                    class="block w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-11 pr-4 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
                                 >
                             </div>
-
                         </div>
 
-                        {{-- Stok & Satuan --}}
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    </div>
 
-                            <div>
-                                <label
-                                    for="stock"
-                                    class="block text-sm font-medium text-gray-700"
-                                >
-                                    Stok
-                                </label>
+                    {{-- Stok & Satuan --}}
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
 
-                                <input
-                                    type="number"
-                                    id="stock"
-                                    name="stock"
-                                    value="{{ old('stock', 0) }}"
-                                    min="0"
-                                    step="1"
-                                    required
-                                    class="mt-1 block w-full rounded-md border-gray-300"
-                                >
-                            </div>
+                        <div>
+                            <label
+                                for="stock"
+                                class="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                Stok
+                            </label>
 
-                            <div>
-                                <label
-                                    for="unit"
-                                    class="block text-sm font-medium text-gray-700"
-                                >
-                                    Satuan
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="unit"
-                                    name="unit"
-                                    value="{{ old('unit', 'pcs') }}"
-                                    required
-                                    class="mt-1 block w-full rounded-md border-gray-300"
-                                >
-
-                                <p class="mt-1 text-sm text-gray-500">
-                                    Contoh: pcs, botol, box, kg.
-                                </p>
-                            </div>
-
+                            <input
+                                type="number"
+                                id="stock"
+                                name="stock"
+                                value="{{ old('stock', 0) }}"
+                                min="0"
+                                step="1"
+                                required
+                                class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
+                            >
                         </div>
+
+                        <div>
+                            <label
+                                for="unit"
+                                class="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                Satuan
+                            </label>
+
+                            <input
+                                type="text"
+                                id="unit"
+                                name="unit"
+                                value="{{ old('unit', 'pcs') }}"
+                                required
+                                placeholder="pcs"
+                                class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
+                            >
+
+                            <p class="mt-1.5 text-xs text-gray-500">
+                                Contoh: pcs, botol, box, kg.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    {{-- Divider --}}
+                    <div class="border-t border-gray-100 pt-6">
 
                         {{-- Tombol --}}
-                        <div class="flex items-center justify-end gap-3">
+                        <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
 
                             <a
                                 href="{{ route('products.index') }}"
-                                class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300"
+                                class="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
                             >
                                 Batal
                             </a>
 
                             <button
                                 type="submit"
-                                class="px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700"
+                                class="inline-flex items-center justify-center rounded-xl border border-transparent bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 active:bg-emerald-800"
                             >
                                 Simpan Produk
                             </button>
 
                         </div>
 
-                    </form>
+                    </div>
 
-                </div>
+                </form>
+
             </div>
-
         </div>
+
     </div>
+</div>
+
 </x-app-layout>

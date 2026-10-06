@@ -1,7 +1,8 @@
 <x-app-layout>
+
     <x-slot name="header">
         <div>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            <h2 class="text-xl font-bold tracking-tight text-gray-800">
                 Kasir
             </h2>
 
@@ -24,24 +25,29 @@
             ->count();
     @endphp
 
-    <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="relative min-h-screen overflow-hidden bg-gray-50 py-8 sm:py-10">
+
+        {{-- Emerald Glow --}}
+        <div class="pointer-events-none absolute -left-32 -top-24 h-80 w-80 rounded-full bg-emerald-100/50 blur-3xl"></div>
+        <div class="pointer-events-none absolute -right-32 top-32 h-80 w-80 rounded-full bg-green-100/40 blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
             {{-- PESAN --}}
             <div
                 id="cart-message"
-                class="hidden mb-6 p-4 rounded-md text-sm"
+                class="mb-6 hidden rounded-xl border px-4 py-3 text-sm shadow-sm"
             ></div>
 
             @if (session('success'))
-                <div class="mb-6 p-4 bg-green-100 text-green-800 rounded-md">
+                <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
                     {{ session('success') }}
                 </div>
             @endif
 
             @if ($errors->any())
-                <div class="mb-6 p-4 bg-red-100 text-red-800 rounded-md">
-                    <ul class="list-disc list-inside">
+                <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                    <ul class="list-disc list-inside space-y-1">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -49,30 +55,54 @@
                 </div>
             @endif
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
 
                 {{-- PRODUK --}}
                 <div class="lg:col-span-2">
-                    <div class="bg-white shadow-sm sm:rounded-lg">
-                        <div class="p-6">
+
+                    <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+
+                        <div class="p-6 sm:p-7">
 
                             {{-- HEADER PRODUK --}}
                             <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                                <div>
-                                    <h1 class="text-xl font-bold text-gray-900">
-                                        Pilih Produk
-                                    </h1>
 
-                                    <p
-                                        id="product-count-text"
-                                        class="mt-1 text-sm text-gray-500"
-                                    >
-                                        {{ $products->count() }} produk tersedia.
-                                    </p>
+                                <div class="flex items-center gap-3">
+
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                                        <svg
+                                            class="h-5 w-5"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 4h13m-8 4a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z"
+                                            />
+                                        </svg>
+                                    </div>
+
+                                    <div>
+                                        <h1 class="text-lg font-bold text-gray-900">
+                                            Pilih Produk
+                                        </h1>
+
+                                        <p
+                                            id="product-count-text"
+                                            class="mt-0.5 text-sm text-gray-500"
+                                        >
+                                            {{ $products->count() }} produk tersedia.
+                                        </p>
+                                    </div>
+
                                 </div>
 
                                 {{-- SEARCH --}}
                                 <div class="w-full sm:max-w-xs">
+
                                     <label
                                         for="product-search"
                                         class="sr-only"
@@ -81,18 +111,18 @@
                                     </label>
 
                                     <div class="relative">
+
                                         <input
                                             id="product-search"
                                             type="search"
                                             placeholder="Cari produk..."
                                             autocomplete="off"
-                                            class="w-full rounded-lg border-gray-300 pl-10 pr-4 py-2.5 text-sm shadow-sm focus:border-gray-500 focus:ring-gray-500"
+                                            class="block w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-11 pr-4 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
                                         >
 
-                                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
                                             <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                class="h-5 w-5"
+                                                class="h-4 w-4"
                                                 fill="none"
                                                 viewBox="0 0 24 24"
                                                 stroke="currentColor"
@@ -105,14 +135,34 @@
                                                 />
                                             </svg>
                                         </div>
+
                                     </div>
+
                                 </div>
+
                             </div>
 
                             @if ($products->isEmpty())
 
-                                <div class="mt-6 p-6 bg-gray-50 rounded-lg text-center">
-                                    <p class="font-medium text-gray-700">
+                                <div class="mt-6 rounded-2xl border border-dashed border-gray-200 bg-gray-50 px-6 py-12 text-center">
+
+                                    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                                        <svg
+                                            class="h-7 w-7"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="1.8"
+                                                d="M20 13V6a2 2 0 00-2-2h-5l-2-2H6a2 2 0 00-2 2v9m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0H4"
+                                            />
+                                        </svg>
+                                    </div>
+
+                                    <p class="mt-4 font-semibold text-gray-800">
                                         Belum ada produk.
                                     </p>
 
@@ -122,72 +172,97 @@
 
                                     <a
                                         href="{{ route('products.create') }}"
-                                        class="inline-block mt-4 px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700"
+                                        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
                                     >
-                                        + Tambah Produk
+                                        <svg
+                                            class="h-4 w-4"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M12 4v16m8-8H4"
+                                            />
+                                        </svg>
+
+                                        Tambah Produk
                                     </a>
+
                                 </div>
 
                             @else
 
                                 {{-- FILTER KATEGORI --}}
-                                <div class="mt-6">
+                                <div class="mt-7">
+
                                     <div class="flex items-center justify-between gap-3">
-                                        <p class="text-sm font-semibold text-gray-900">
+
+                                        <p class="text-sm font-bold text-gray-900">
                                             Kategori
                                         </p>
 
                                         <button
                                             type="button"
                                             id="reset-product-filter"
-                                            class="hidden text-xs font-semibold text-gray-600 hover:text-gray-900"
+                                            class="hidden text-xs font-semibold text-emerald-600 transition hover:text-emerald-700"
                                         >
                                             Reset
                                         </button>
+
                                     </div>
 
                                     <div
                                         id="category-filter"
                                         class="mt-3 flex gap-2 overflow-x-auto pb-2"
                                     >
+
                                         <button
                                             type="button"
-                                            class="category-filter-button shrink-0 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition"
+                                            class="category-filter-button shrink-0 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
                                             data-category-id="all"
                                         >
                                             Semua
                                         </button>
 
                                         @foreach ($categories as $category)
+
                                             <button
                                                 type="button"
-                                                class="category-filter-button shrink-0 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:border-gray-500 hover:bg-gray-50"
+                                                class="category-filter-button shrink-0 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
                                                 data-category-id="{{ $category->id }}"
                                             >
                                                 {{ $category->name }}
                                             </button>
+
                                         @endforeach
 
                                         @if ($uncategorizedCount > 0)
+
                                             <button
                                                 type="button"
-                                                class="category-filter-button shrink-0 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:border-gray-500 hover:bg-gray-50"
+                                                class="category-filter-button shrink-0 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
                                                 data-category-id="none"
                                             >
                                                 Tanpa Kategori
                                             </button>
+
                                         @endif
+
                                     </div>
+
                                 </div>
 
                                 {{-- HASIL FILTER KOSONG --}}
                                 <div
                                     id="product-empty-filter"
-                                    class="hidden mt-6 p-8 bg-gray-50 rounded-lg text-center"
+                                    class="mt-6 hidden rounded-2xl border border-dashed border-gray-200 bg-gray-50 px-6 py-12 text-center"
                                 >
-                                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+
+                                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-500">
                                         <svg
-                                            xmlns="http://www.w3.org/2000/svg"
                                             class="h-6 w-6"
                                             fill="none"
                                             viewBox="0 0 24 24"
@@ -202,19 +277,20 @@
                                         </svg>
                                     </div>
 
-                                    <p class="mt-3 font-medium text-gray-700">
+                                    <p class="mt-3 font-semibold text-gray-800">
                                         Produk tidak ditemukan.
                                     </p>
 
                                     <p class="mt-1 text-sm text-gray-500">
                                         Coba kata kunci atau kategori lain.
                                     </p>
+
                                 </div>
 
                                 {{-- GRID PRODUK --}}
                                 <div
                                     id="product-grid"
-                                    class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4"
+                                    class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3"
                                 >
 
                                     @foreach ($products as $product)
@@ -226,10 +302,10 @@
                                         @endphp
 
                                         <div
-                                            class="product-card border rounded-lg overflow-hidden transition
+                                            class="product-card overflow-hidden rounded-2xl border transition
                                                 {{ $isOutOfStock
                                                     ? 'border-gray-200 bg-gray-50 opacity-80'
-                                                    : 'border-gray-200 bg-white hover:border-gray-400 hover:shadow-sm'
+                                                    : 'border-gray-100 bg-white hover:border-emerald-200 hover:shadow-md'
                                                 }}"
                                             data-product-name="{{ strtolower($product->name) }}"
                                             data-category-id="{{ $product->category_id ?? 'none' }}"
@@ -238,35 +314,47 @@
                                         >
 
                                             {{-- GAMBAR PRODUK --}}
-                                            <div class="relative">
+                                            <div class="relative overflow-hidden">
 
                                                 @if ($product->image)
+
                                                     <img
                                                         src="{{ asset('storage/' . $product->image) }}"
                                                         alt="{{ $product->name }}"
-                                                        class="w-full h-32 object-cover {{ $isOutOfStock ? 'grayscale' : '' }}"
+                                                        class="h-32 w-full object-cover transition duration-300 hover:scale-105 {{ $isOutOfStock ? 'grayscale' : '' }}"
                                                     >
+
                                                 @else
-                                                    <div class="w-full h-32 bg-gray-100 flex items-center justify-center text-sm text-gray-400">
+
+                                                    <div class="flex h-32 w-full items-center justify-center bg-gray-50 text-sm text-gray-400">
                                                         No Image
                                                     </div>
+
                                                 @endif
 
                                                 {{-- BADGE STOK --}}
-                                                <div class="absolute top-2 right-2">
+                                                <div class="absolute right-2 top-2">
+
                                                     @if ($isOutOfStock)
+
                                                         <span class="stock-badge inline-flex items-center rounded-full bg-red-100 px-2.5 py-1 text-xs font-semibold text-red-700 shadow-sm">
                                                             Habis
                                                         </span>
+
                                                     @elseif ($isLowStock)
-                                                        <span class="stock-badge inline-flex items-center rounded-full bg-yellow-100 px-2.5 py-1 text-xs font-semibold text-yellow-700 shadow-sm">
+
+                                                        <span class="stock-badge inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700 shadow-sm">
                                                             Stok Menipis
                                                         </span>
+
                                                     @else
-                                                        <span class="stock-badge inline-flex items-center rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700 shadow-sm">
+
+                                                        <span class="stock-badge inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700 shadow-sm">
                                                             Tersedia
                                                         </span>
+
                                                     @endif
+
                                                 </div>
 
                                             </div>
@@ -274,7 +362,7 @@
                                             <div class="p-4">
 
                                                 <div class="min-h-[48px]">
-                                                    <h3 class="font-semibold text-gray-900 line-clamp-2">
+                                                    <h3 class="line-clamp-2 font-semibold text-gray-900">
                                                         {{ $product->name }}
                                                     </h3>
                                                 </div>
@@ -286,7 +374,7 @@
                                                         class="stock-text text-sm font-medium
                                                             {{ $isOutOfStock
                                                                 ? 'text-red-600'
-                                                                : ($isLowStock ? 'text-yellow-600' : 'text-gray-500')
+                                                                : ($isLowStock ? 'text-amber-600' : 'text-gray-500')
                                                             }}"
                                                     >
                                                         Stok:
@@ -301,13 +389,17 @@
                                                 </div>
 
                                                 @if ($product->category)
-                                                    <p class="mt-1 text-xs text-gray-400 truncate">
+
+                                                    <p class="mt-1 truncate text-xs text-gray-400">
                                                         {{ $product->category->name }}
                                                     </p>
+
                                                 @else
+
                                                     <p class="mt-1 text-xs text-gray-400">
                                                         Tanpa kategori
                                                     </p>
+
                                                 @endif
 
                                                 <p class="mt-2 font-bold text-gray-900">
@@ -319,10 +411,11 @@
                                                     <form
                                                         method="POST"
                                                         action="{{ route('transactions.cart.add') }}"
-                                                        class="mt-3 cart-add-form"
+                                                        class="cart-add-form mt-3"
                                                         data-product-id="{{ $product->id }}"
                                                         data-stock="{{ $stock }}"
                                                     >
+
                                                         @csrf
 
                                                         <input
@@ -339,10 +432,25 @@
 
                                                         <button
                                                             type="submit"
-                                                            class="cart-add-button w-full px-3 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50"
+                                                            class="cart-add-button flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow disabled:cursor-not-allowed disabled:opacity-50"
                                                         >
-                                                            + Tambah
+                                                            <svg
+                                                                class="h-4 w-4"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                viewBox="0 0 24 24"
+                                                            >
+                                                                <path
+                                                                    stroke-linecap="round"
+                                                                    stroke-linejoin="round"
+                                                                    stroke-width="2"
+                                                                    d="M12 4v16m8-8H4"
+                                                                />
+                                                            </svg>
+
+                                                            Tambah
                                                         </button>
+
                                                     </form>
 
                                                 @else
@@ -350,7 +458,7 @@
                                                     <button
                                                         type="button"
                                                         disabled
-                                                        class="mt-3 w-full px-3 py-2 bg-gray-200 text-gray-400 rounded-md text-sm font-medium cursor-not-allowed"
+                                                        class="mt-3 w-full cursor-not-allowed rounded-xl bg-gray-100 px-3 py-2.5 text-sm font-semibold text-gray-400"
                                                     >
                                                         Stok Habis
                                                     </button>
@@ -358,6 +466,7 @@
                                                 @endif
 
                                             </div>
+
                                         </div>
 
                                     @endforeach
@@ -367,34 +476,57 @@
                             @endif
 
                         </div>
+
                     </div>
+
                 </div>
 
                 {{-- KERANJANG --}}
                 <div class="lg:col-span-1">
 
-                    <div class="bg-white shadow-sm sm:rounded-lg">
-                        <div class="p-6">
+                    <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
 
-                            <div class="flex items-center justify-between">
+                        <div class="p-6 sm:p-7">
 
-                                <div>
-                                    <h2 class="text-xl font-bold text-gray-900">
-                                        Keranjang
-                                    </h2>
+                            <div class="flex items-center justify-between gap-4">
 
-                                    <p
-                                        id="cart-count"
-                                        class="mt-1 text-sm text-gray-500"
-                                    >
-                                        {{ count($cart) }} jenis produk
-                                    </p>
+                                <div class="flex items-center gap-3">
+
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                                        <svg
+                                            class="h-5 w-5"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 4h13m-8 4a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z"
+                                            />
+                                        </svg>
+                                    </div>
+
+                                    <div>
+                                        <h2 class="text-lg font-bold text-gray-900">
+                                            Keranjang
+                                        </h2>
+
+                                        <p
+                                            id="cart-count"
+                                            class="mt-0.5 text-sm text-gray-500"
+                                        >
+                                            {{ count($cart) }} jenis produk
+                                        </p>
+                                    </div>
+
                                 </div>
 
                                 <button
                                     type="button"
                                     id="clear-cart-button"
-                                    class="{{ empty($cart) ? 'hidden' : '' }} text-sm text-red-600 hover:text-red-800"
+                                    class="{{ empty($cart) ? 'hidden' : '' }} text-sm font-semibold text-red-500 transition hover:text-red-700"
                                 >
                                     Kosongkan
                                 </button>
@@ -408,9 +540,25 @@
 
                                     <div
                                         id="empty-cart"
-                                        class="mt-6 p-6 bg-gray-50 rounded-lg text-center"
+                                        class="mt-6 rounded-2xl border border-dashed border-gray-200 bg-gray-50 px-5 py-8 text-center"
                                     >
-                                        <p class="font-medium text-gray-700">
+                                        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white text-gray-400 shadow-sm">
+                                            <svg
+                                                class="h-6 w-6"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="1.8"
+                                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 4h13"
+                                                />
+                                            </svg>
+                                        </div>
+
+                                        <p class="mt-4 font-semibold text-gray-700">
                                             Keranjang masih kosong.
                                         </p>
 
@@ -425,6 +573,7 @@
                                         id="cart-items"
                                         class="mt-6 space-y-4"
                                     >
+
                                         @foreach ($cart as $item)
 
                                             @php
@@ -432,14 +581,14 @@
                                             @endphp
 
                                             <div
-                                                class="border-b border-gray-200 pb-4 cart-item"
+                                                class="cart-item border-b border-gray-100 pb-4"
                                                 data-product-id="{{ $item['product_id'] }}"
                                             >
 
                                                 <div class="flex justify-between gap-3">
 
                                                     <div class="min-w-0">
-                                                        <h3 class="font-medium text-gray-900">
+                                                        <h3 class="font-semibold text-gray-900">
                                                             {{ $item['name'] }}
                                                         </h3>
 
@@ -450,7 +599,7 @@
 
                                                     <button
                                                         type="button"
-                                                        class="remove-cart-item text-sm text-red-600 hover:text-red-800"
+                                                        class="remove-cart-item text-sm font-semibold text-red-500 transition hover:text-red-700"
                                                         data-product-id="{{ $item['product_id'] }}"
                                                         data-url="{{ route('transactions.cart.remove', $item['product_id']) }}"
                                                     >
@@ -467,13 +616,13 @@
                                                             type="number"
                                                             min="1"
                                                             value="{{ $item['quantity'] }}"
-                                                            class="cart-quantity w-20 rounded-md border-gray-300 text-sm"
+                                                            class="cart-quantity w-20 rounded-xl border border-gray-200 text-sm shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                                                             data-product-id="{{ $item['product_id'] }}"
                                                         >
 
                                                         <button
                                                             type="button"
-                                                            class="update-cart-item px-3 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300 text-sm"
+                                                            class="update-cart-item rounded-xl bg-gray-100 px-3 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-200"
                                                             data-product-id="{{ $item['product_id'] }}"
                                                             data-url="{{ route('transactions.cart.update', $item['product_id']) }}"
                                                         >
@@ -482,7 +631,7 @@
 
                                                     </div>
 
-                                                    <div class="font-semibold text-gray-900">
+                                                    <div class="font-bold text-gray-900">
                                                         Rp {{ number_format($itemSubtotal, 0, ',', '.') }}
                                                     </div>
 
@@ -491,6 +640,7 @@
                                             </div>
 
                                         @endforeach
+
                                     </div>
 
                                 @endif
@@ -511,35 +661,39 @@
                                     }
                                 @endphp
 
-                                <div class="mt-6 pt-4 border-t border-gray-200">
+                                <div class="mt-6 border-t border-gray-100 pt-5">
 
                                     <div class="flex items-center justify-between">
-                                        <span class="text-gray-600">
+
+                                        <span class="text-sm text-gray-500">
                                             Subtotal
                                         </span>
 
                                         <span
                                             id="cart-subtotal"
-                                            class="font-bold text-lg text-gray-900"
+                                            class="text-lg font-bold text-gray-900"
                                         >
                                             Rp {{ number_format($subtotal, 0, ',', '.') }}
                                         </span>
+
                                     </div>
 
                                     <form
                                         method="POST"
                                         action="{{ route('transactions.store') }}"
-                                        class="mt-6 space-y-4"
+                                        class="mt-6 space-y-5"
                                         id="payment-form"
                                         data-subtotal="{{ $subtotal }}"
                                     >
+
                                         @csrf
 
                                         {{-- DISKON --}}
                                         <div>
+
                                             <label
                                                 for="discount"
-                                                class="block text-sm font-medium text-gray-700"
+                                                class="mb-2 block text-sm font-semibold text-gray-700"
                                             >
                                                 Diskon
                                             </label>
@@ -551,37 +705,42 @@
                                                 value="{{ old('discount', 0) }}"
                                                 min="0"
                                                 step="0.01"
-                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gray-500 focus:ring-gray-500"
+                                                class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
                                             >
+
                                         </div>
 
                                         {{-- TOTAL --}}
-                                        <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                                        <div class="rounded-2xl bg-emerald-600 p-5 text-white shadow-sm">
 
-                                            <div class="flex items-center justify-between">
-                                                <span class="text-sm text-gray-600">
+                                            <div class="flex items-center justify-between gap-4">
+
+                                                <span class="text-sm font-medium text-emerald-50">
                                                     Total Pembayaran
                                                 </span>
 
                                                 <span
                                                     id="payment-total"
-                                                    class="text-xl font-bold text-gray-900"
+                                                    class="text-xl font-bold"
                                                 >
                                                     Rp {{ number_format($subtotal, 0, ',', '.') }}
                                                 </span>
+
                                             </div>
 
                                         </div>
 
                                         {{-- METODE PEMBAYARAN --}}
                                         <div>
-                                            <label class="block text-sm font-medium text-gray-700">
+
+                                            <label class="mb-2 block text-sm font-semibold text-gray-700">
                                                 Metode Pembayaran
                                             </label>
 
-                                            <div class="mt-2 grid grid-cols-3 gap-2">
+                                            <div class="grid grid-cols-3 gap-2">
 
                                                 <label class="cursor-pointer">
+
                                                     <input
                                                         type="radio"
                                                         name="payment_method"
@@ -590,18 +749,22 @@
                                                         checked
                                                     >
 
-                                                    <div class="p-3 border border-gray-300 rounded-lg text-center peer-checked:border-gray-800 peer-checked:bg-gray-100">
-                                                        <div class="font-semibold text-gray-900">
+                                                    <div class="rounded-xl border border-gray-200 bg-white p-3 text-center transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 hover:border-gray-300">
+
+                                                        <div class="font-semibold">
                                                             Cash
                                                         </div>
 
                                                         <div class="mt-1 text-xs text-gray-500">
                                                             Tunai
                                                         </div>
+
                                                     </div>
+
                                                 </label>
 
                                                 <label class="cursor-pointer">
+
                                                     <input
                                                         type="radio"
                                                         name="payment_method"
@@ -609,18 +772,22 @@
                                                         class="peer sr-only"
                                                     >
 
-                                                    <div class="p-3 border border-gray-300 rounded-lg text-center peer-checked:border-gray-800 peer-checked:bg-gray-100">
-                                                        <div class="font-semibold text-gray-900">
+                                                    <div class="rounded-xl border border-gray-200 bg-white p-3 text-center transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 hover:border-gray-300">
+
+                                                        <div class="font-semibold">
                                                             QRIS
                                                         </div>
 
                                                         <div class="mt-1 text-xs text-gray-500">
                                                             QR
                                                         </div>
+
                                                     </div>
+
                                                 </label>
 
                                                 <label class="cursor-pointer">
+
                                                     <input
                                                         type="radio"
                                                         name="payment_method"
@@ -628,27 +795,32 @@
                                                         class="peer sr-only"
                                                     >
 
-                                                    <div class="p-3 border border-gray-300 rounded-lg text-center peer-checked:border-gray-800 peer-checked:bg-gray-100">
-                                                        <div class="font-semibold text-gray-900">
+                                                    <div class="rounded-xl border border-gray-200 bg-white p-3 text-center transition peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 hover:border-gray-300">
+
+                                                        <div class="font-semibold">
                                                             Transfer
                                                         </div>
 
                                                         <div class="mt-1 text-xs text-gray-500">
                                                             Bank
                                                         </div>
+
                                                     </div>
+
                                                 </label>
 
                                             </div>
+
                                         </div>
 
                                         {{-- CASH --}}
                                         <div id="cash-payment-section">
 
                                             <div>
+
                                                 <label
                                                     for="paid_amount"
-                                                    class="block text-sm font-medium text-gray-700"
+                                                    class="mb-2 block text-sm font-semibold text-gray-700"
                                                 >
                                                     Uang Diterima
                                                 </label>
@@ -660,9 +832,10 @@
                                                     value="{{ old('paid_amount') }}"
                                                     min="0"
                                                     step="1"
-                                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-gray-500 focus:ring-gray-500"
+                                                    class="block w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
                                                     placeholder="Masukkan uang dari pelanggan"
                                                 >
+
                                             </div>
 
                                             <div class="mt-3 grid grid-cols-2 gap-2">
@@ -670,7 +843,7 @@
                                                 <button
                                                     type="button"
                                                     data-cash-amount="20000"
-                                                    class="cash-quick-button px-3 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 text-sm font-medium"
+                                                    class="cash-quick-button rounded-xl bg-gray-100 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-emerald-50 hover:text-emerald-700"
                                                 >
                                                     Rp20.000
                                                 </button>
@@ -678,7 +851,7 @@
                                                 <button
                                                     type="button"
                                                     data-cash-amount="50000"
-                                                    class="cash-quick-button px-3 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 text-sm font-medium"
+                                                    class="cash-quick-button rounded-xl bg-gray-100 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-emerald-50 hover:text-emerald-700"
                                                 >
                                                     Rp50.000
                                                 </button>
@@ -686,7 +859,7 @@
                                                 <button
                                                     type="button"
                                                     data-cash-amount="100000"
-                                                    class="cash-quick-button px-3 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 text-sm font-medium"
+                                                    class="cash-quick-button rounded-xl bg-gray-100 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-emerald-50 hover:text-emerald-700"
                                                 >
                                                     Rp100.000
                                                 </button>
@@ -694,7 +867,7 @@
                                                 <button
                                                     type="button"
                                                     id="exact-cash-button"
-                                                    class="px-3 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 text-sm font-medium"
+                                                    class="rounded-xl bg-gray-100 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-emerald-50 hover:text-emerald-700"
                                                 >
                                                     Uang Pas
                                                 </button>
@@ -703,8 +876,9 @@
 
                                             <div
                                                 id="change-box"
-                                                class="mt-4 p-4 rounded-lg border border-gray-200 bg-gray-50"
+                                                class="mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4"
                                             >
+
                                                 <div class="flex items-center justify-between">
 
                                                     <span class="text-sm font-medium text-gray-600">
@@ -726,6 +900,7 @@
                                                 >
                                                     Masukkan uang pelanggan.
                                                 </p>
+
                                             </div>
 
                                         </div>
@@ -735,24 +910,48 @@
                                             id="qris-payment-section"
                                             class="hidden"
                                         >
-                                            <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg">
 
-                                                <p class="font-semibold text-gray-900">
-                                                    Pembayaran QRIS
-                                                </p>
+                                            <div class="rounded-2xl border border-violet-100 bg-violet-50/60 p-4">
 
-                                                <p class="mt-1 text-sm text-gray-500">
-                                                    Prototype QRIS. Setelah payment gateway terintegrasi,
+                                                <div class="flex items-center gap-3">
+
+                                                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-100 text-violet-600">
+                                                        <span class="text-sm font-bold">
+                                                            QR
+                                                        </span>
+                                                    </div>
+
+                                                    <div>
+                                                        <p class="font-semibold text-gray-900">
+                                                            Pembayaran QRIS
+                                                        </p>
+
+                                                        <p class="mt-0.5 text-xs text-gray-500">
+                                                            Prototype QRIS
+                                                        </p>
+                                                    </div>
+
+                                                </div>
+
+                                                <p class="mt-3 text-sm text-gray-500">
+                                                    Setelah payment gateway terintegrasi,
                                                     QR Code asli akan ditampilkan di sini.
                                                 </p>
 
-                                                <div class="mt-3 p-4 bg-white border border-dashed border-gray-300 rounded-md text-center">
-                                                    <p class="text-sm text-gray-500">
+                                                <div class="mt-3 rounded-xl border border-dashed border-violet-200 bg-white p-5 text-center">
+
+                                                    <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-xl bg-gray-50 text-2xl font-bold text-gray-300">
+                                                        QR
+                                                    </div>
+
+                                                    <p class="mt-3 text-xs text-gray-500">
                                                         QR Code akan tersedia setelah transaksi dibuat.
                                                     </p>
+
                                                 </div>
 
                                             </div>
+
                                         </div>
 
                                         {{-- TRANSFER --}}
@@ -760,23 +959,53 @@
                                             id="transfer-payment-section"
                                             class="hidden"
                                         >
-                                            <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg">
 
-                                                <p class="font-semibold text-gray-900">
-                                                    Pembayaran Transfer
-                                                </p>
+                                            <div class="rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
 
-                                                <p class="mt-1 text-sm text-gray-500">
+                                                <div class="flex items-center gap-3">
+
+                                                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                                                        <svg
+                                                            class="h-4 w-4"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            viewBox="0 0 24 24"
+                                                        >
+                                                            <path
+                                                                stroke-linecap="round"
+                                                                stroke-linejoin="round"
+                                                                stroke-width="2"
+                                                                d="M3 10h18M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"
+                                                            />
+                                                        </svg>
+                                                    </div>
+
+                                                    <div>
+                                                        <p class="font-semibold text-gray-900">
+                                                            Pembayaran Transfer
+                                                        </p>
+
+                                                        <p class="mt-0.5 text-xs text-gray-500">
+                                                            Transfer bank
+                                                        </p>
+                                                    </div>
+
+                                                </div>
+
+                                                <p class="mt-3 text-sm text-gray-500">
                                                     Konfirmasi transfer dari pelanggan sebelum menyelesaikan transaksi.
                                                 </p>
 
-                                                <div class="mt-3 p-4 bg-white border border-dashed border-gray-300 rounded-md text-center">
-                                                    <p class="text-sm text-gray-500">
+                                                <div class="mt-3 rounded-xl border border-dashed border-blue-200 bg-white p-5 text-center">
+
+                                                    <p class="text-xs text-gray-500">
                                                         Integrasi rekening/konfirmasi transfer akan dibuat pada tahap berikutnya.
                                                     </p>
+
                                                 </div>
 
                                             </div>
+
                                         </div>
 
                                         <input
@@ -789,14 +1018,14 @@
                                         <button
                                             type="submit"
                                             id="payment-submit-button"
-                                            class="w-full px-4 py-3 bg-gray-800 text-white rounded-md hover:bg-gray-700 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                                            class="flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             Bayar & Simpan Transaksi
                                         </button>
 
                                     </form>
 
-                                    <p class="mt-3 text-xs text-gray-500 text-center">
+                                    <p class="mt-3 text-center text-xs leading-5 text-gray-400">
                                         Untuk Cash, kembalian dihitung otomatis.
                                         QRIS dan Transfer akan diintegrasikan lebih lanjut.
                                     </p>
@@ -808,14 +1037,17 @@
                             {{-- HASIL PROTOTYPE QRIS --}}
                             <div
                                 id="qris-result-wrapper"
-                                class="hidden mt-6 pt-6 border-t border-gray-200"
+                                class="mt-6 hidden border-t border-gray-100 pt-6"
                             >
 
-                                <div class="p-5 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5">
 
                                     <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
-                                            <span class="text-lg">⌛</span>
+
+                                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+                                            <span class="text-lg">
+                                                ⌛
+                                            </span>
                                         </div>
 
                                         <div>
@@ -827,22 +1059,29 @@
                                                 Transaksi dibuat dan menunggu pembayaran pelanggan.
                                             </p>
                                         </div>
+
                                     </div>
 
-                                    <div class="mt-5 p-4 bg-white border border-yellow-200 rounded-lg">
+                                    <div class="mt-5 rounded-2xl border border-amber-200 bg-white p-4">
 
                                         <div class="flex justify-center">
-                                            <div class="w-40 h-40 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50">
+
+                                            <div class="flex h-40 w-40 items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50">
+
                                                 <div class="text-center px-4">
-                                                    <div class="text-3xl">
+
+                                                    <div class="text-3xl font-bold text-gray-300">
                                                         QR
                                                     </div>
 
                                                     <p class="mt-2 text-xs text-gray-500">
                                                         Prototype QR Code
                                                     </p>
+
                                                 </div>
+
                                             </div>
+
                                         </div>
 
                                         <div class="mt-5 space-y-3">
@@ -854,7 +1093,7 @@
 
                                                 <span
                                                     id="qris-invoice"
-                                                    class="text-sm font-semibold text-gray-900 text-right"
+                                                    class="text-right text-sm font-semibold text-gray-900"
                                                 >
                                                     -
                                                 </span>
@@ -867,7 +1106,7 @@
 
                                                 <span
                                                     id="qris-total"
-                                                    class="text-sm font-semibold text-gray-900 text-right"
+                                                    class="text-right text-sm font-semibold text-gray-900"
                                                 >
                                                     Rp0
                                                 </span>
@@ -880,7 +1119,7 @@
 
                                                 <span
                                                     id="qris-reference"
-                                                    class="text-sm font-semibold text-gray-900 text-right break-all"
+                                                    class="break-all text-right text-sm font-semibold text-gray-900"
                                                 >
                                                     -
                                                 </span>
@@ -893,7 +1132,7 @@
 
                                                 <span
                                                     id="qris-expires-at"
-                                                    class="text-sm font-semibold text-gray-900 text-right"
+                                                    class="text-right text-sm font-semibold text-gray-900"
                                                 >
                                                     -
                                                 </span>
@@ -903,19 +1142,21 @@
 
                                     </div>
 
-                                    <div class="mt-4 p-3 bg-white rounded-md border border-yellow-200">
-                                        <p class="text-xs text-gray-600">
+                                    <div class="mt-4 rounded-xl border border-amber-200 bg-white p-3">
+
+                                        <p class="text-xs leading-5 text-gray-600">
                                             <strong>Prototype:</strong>
                                             pembayaran belum benar-benar terhubung ke QRIS.
                                             Setelah payment gateway dipasang, panel ini akan menampilkan
                                             QR Code asli dan status pembayaran secara otomatis.
                                         </p>
+
                                     </div>
 
                                     <button
                                         type="button"
                                         id="new-transaction-button"
-                                        class="mt-4 w-full px-4 py-3 bg-gray-800 text-white rounded-md hover:bg-gray-700 font-semibold"
+                                        class="mt-4 w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow-md"
                                     >
                                         Transaksi Baru
                                     </button>
@@ -925,6 +1166,7 @@
                             </div>
 
                         </div>
+
                     </div>
 
                 </div>
@@ -932,6 +1174,7 @@
             </div>
 
         </div>
+
     </div>
 
     <script>
@@ -1052,11 +1295,11 @@
                 messageElement.textContent = message;
 
                 messageElement.className =
-                    'mb-6 p-4 rounded-md text-sm ' +
+                    'mb-6 rounded-xl border p-4 text-sm shadow-sm ' +
                     (
                         type === 'error'
-                            ? 'bg-red-100 text-red-800'
-                            : 'bg-green-100 text-green-800'
+                            ? 'border-red-200 bg-red-50 text-red-800'
+                            : 'border-emerald-200 bg-emerald-50 text-emerald-800'
                     );
 
                 messageElement.classList.remove('hidden');
@@ -1182,7 +1425,7 @@
 
                         if (stockBadge) {
                             stockBadge.className =
-                                'stock-badge inline-flex items-center rounded-full bg-yellow-100 px-2.5 py-1 text-xs font-semibold text-yellow-700 shadow-sm';
+                                'stock-badge inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700 shadow-sm';
 
                             stockBadge.textContent =
                                 'Di Keranjang';
@@ -1198,13 +1441,13 @@
                     if (stockBadge) {
                         if (remainingStock <= 5) {
                             stockBadge.className =
-                                'stock-badge inline-flex items-center rounded-full bg-yellow-100 px-2.5 py-1 text-xs font-semibold text-yellow-700 shadow-sm';
+                                'stock-badge inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700 shadow-sm';
 
                             stockBadge.textContent =
                                 'Stok Menipis';
                         } else {
                             stockBadge.className =
-                                'stock-badge inline-flex items-center rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700 shadow-sm';
+                                'stock-badge inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700 shadow-sm';
 
                             stockBadge.textContent =
                                 'Tersedia';
@@ -1297,7 +1540,7 @@
                             selectedCategory;
 
                         button.classList.toggle(
-                            'bg-gray-900',
+                            'bg-emerald-600',
                             isActive
                         );
 
@@ -1307,7 +1550,7 @@
                         );
 
                         button.classList.toggle(
-                            'border-gray-900',
+                            'border-emerald-600',
                             isActive
                         );
 
@@ -1317,12 +1560,27 @@
                         );
 
                         button.classList.toggle(
-                            'text-gray-700',
+                            'text-gray-600',
                             !isActive
                         );
 
                         button.classList.toggle(
-                            'border-gray-300',
+                            'border-gray-200',
+                            !isActive
+                        );
+
+                        button.classList.toggle(
+                            'hover:border-emerald-300',
+                            !isActive
+                        );
+
+                        button.classList.toggle(
+                            'hover:bg-emerald-50',
+                            !isActive
+                        );
+
+                        button.classList.toggle(
+                            'hover:text-emerald-700',
                             !isActive
                         );
                     }
@@ -1414,9 +1672,25 @@
                     cartContent.innerHTML = `
                         <div
                             id="empty-cart"
-                            class="mt-6 p-6 bg-gray-50 rounded-lg text-center"
+                            class="mt-6 rounded-2xl border border-dashed border-gray-200 bg-gray-50 px-5 py-8 text-center"
                         >
-                            <p class="font-medium text-gray-700">
+                            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white text-gray-400 shadow-sm">
+                                <svg
+                                    class="h-6 w-6"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="1.8"
+                                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 4h13"
+                                    />
+                                </svg>
+                            </div>
+
+                            <p class="mt-4 font-semibold text-gray-700">
                                 Keranjang masih kosong.
                             </p>
 
@@ -1461,14 +1735,14 @@
 
                             return `
                                 <div
-                                    class="border-b border-gray-200 pb-4 cart-item"
+                                    class="cart-item border-b border-gray-100 pb-4"
                                     data-product-id="${item.product_id}"
                                 >
 
                                     <div class="flex justify-between gap-3">
 
                                         <div class="min-w-0">
-                                            <h3 class="font-medium text-gray-900">
+                                            <h3 class="font-semibold text-gray-900">
                                                 ${escapeHtml(item.name)}
                                             </h3>
 
@@ -1479,7 +1753,7 @@
 
                                         <button
                                             type="button"
-                                            class="remove-cart-item text-sm text-red-600 hover:text-red-800"
+                                            class="remove-cart-item text-sm font-semibold text-red-500 transition hover:text-red-700"
                                             data-product-id="${item.product_id}"
                                             data-url="${removeUrl}"
                                         >
@@ -1496,13 +1770,13 @@
                                                 type="number"
                                                 min="1"
                                                 value="${item.quantity}"
-                                                class="cart-quantity w-20 rounded-md border-gray-300 text-sm"
+                                                class="cart-quantity w-20 rounded-xl border border-gray-200 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                                                 data-product-id="${item.product_id}"
                                             >
 
                                             <button
                                                 type="button"
-                                                class="update-cart-item px-3 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300 text-sm"
+                                                class="update-cart-item rounded-xl bg-gray-100 px-3 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-200"
                                                 data-product-id="${item.product_id}"
                                                 data-url="${updateUrl}"
                                             >
@@ -1511,7 +1785,7 @@
 
                                         </div>
 
-                                        <div class="font-semibold text-gray-900">
+                                        <div class="font-bold text-gray-900">
                                             ${formatRupiah(itemSubtotal)}
                                         </div>
 
@@ -2052,7 +2326,7 @@
                         'Rp0';
 
                     changeBox.className =
-                        'mt-4 p-4 rounded-lg border border-gray-200 bg-gray-50';
+                        'mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4';
 
                     cashMessage.textContent =
                         'Masukkan uang pelanggan.';
@@ -2071,7 +2345,7 @@
                         formatRupiah(0);
 
                     changeBox.className =
-                        'mt-4 p-4 rounded-lg border border-red-200 bg-red-50';
+                        'mt-4 rounded-2xl border border-red-200 bg-red-50 p-4';
 
                     cashMessage.textContent =
                         'Uang masih kurang ' +
@@ -2092,13 +2366,13 @@
                     );
 
                 changeBox.className =
-                    'mt-4 p-4 rounded-lg border border-green-200 bg-green-50';
+                    'mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4';
 
                 cashMessage.textContent =
                     'Kembalian siap diberikan ke pelanggan.';
 
                 cashMessage.className =
-                    'mt-1 text-xs text-green-600';
+                    'mt-1 text-xs text-emerald-600';
             };
 
             const updatePaymentMethod = function () {
@@ -2136,7 +2410,7 @@
                         'Rp0';
 
                     changeBox.className =
-                        'mt-4 p-4 rounded-lg border border-gray-200 bg-gray-50';
+                        'mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4';
                 }
             };
 
@@ -2157,7 +2431,7 @@
                     'Rp0';
 
                 changeBox.className =
-                    'mt-4 p-4 rounded-lg border border-gray-200 bg-gray-50';
+                    'mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4';
 
                 cashMessage.textContent =
                     'Masukkan uang pelanggan.';
@@ -2408,4 +2682,5 @@
             updateProductStockButtons();
         });
     </script>
+
 </x-app-layout>

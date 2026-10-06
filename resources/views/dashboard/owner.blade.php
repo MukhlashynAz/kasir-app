@@ -2,7 +2,14 @@
     <x-slot name="header">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <h2 class="text-xl font-bold tracking-tight text-gray-900">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                        Area Owner
+                    </span>
+                </div>
+
+                <h2 class="mt-1 text-xl font-bold tracking-tight text-gray-900">
                     Dashboard Owner
                 </h2>
 
@@ -13,7 +20,7 @@
 
             <a
                 href="{{ route('transactions.index') }}"
-                class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+                class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-emerald-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
             >
                 <span class="mr-2 text-lg leading-none">+</span>
                 Transaksi Baru
@@ -33,48 +40,59 @@
         $recentTransactions = $recentTransactions ?? collect();
     @endphp
 
-    <div class="min-h-screen bg-white py-6 sm:py-8">
+    <div class="min-h-screen bg-gray-50 py-6 sm:py-8">
         <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
 
             {{-- Welcome --}}
-            <section class="relative overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-green-50 px-6 py-7 sm:px-8 sm:py-8">
-                <div class="relative z-10 max-w-2xl">
-                    <p class="text-sm font-medium text-emerald-600">
-                        Selamat datang kembali,
-                    </p>
+            <section class="relative overflow-hidden rounded-3xl bg-emerald-600 shadow-lg shadow-emerald-100">
+                <div class="relative z-10 p-6 sm:p-8 lg:p-10">
+                    <div class="max-w-2xl">
 
-                    <h1 class="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-                        {{ $user->name }}
-                    </h1>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-sm">
+                            <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
 
-                    <p class="mt-3 max-w-xl text-sm leading-6 text-gray-600 sm:text-base">
-                        Kelola penjualan, produk, stok, dan tim kasir
-                        {{ $business?->name ? 'untuk '.$business->name : 'bisnis kamu' }}.
-                    </p>
+                            <span class="text-xs font-medium text-white/90">
+                                Panel pengelolaan bisnis
+                            </span>
+                        </div>
 
-                    <div class="mt-5 flex flex-wrap gap-3">
-                        <a
-                            href="{{ route('transactions.index') }}"
-                            class="inline-flex items-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow"
-                        >
-                            Buka Kasir
-                            <span class="ml-2">→</span>
-                        </a>
+                        <p class="mt-5 text-sm font-medium text-emerald-100">
+                            Selamat datang kembali,
+                        </p>
 
-                        <a
-                            href="{{ route('transactions.history') }}"
-                            class="inline-flex items-center rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-50"
-                        >
-                            Riwayat Transaksi
-                        </a>
+                        <h1 class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                            {{ $user->name }}
+                        </h1>
+
+                        <p class="mt-3 max-w-xl text-sm leading-6 text-emerald-50 sm:text-base">
+                            Kelola penjualan, produk, stok, dan tim kasir
+                            {{ $business?->name ? 'untuk '.$business->name : 'bisnis kamu' }}.
+                        </p>
+
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <a
+                                href="{{ route('transactions.index') }}"
+                                class="inline-flex items-center rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-emerald-700 shadow-sm transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
+                            >
+                                Buka Kasir
+                                <span class="ml-2">→</span>
+                            </a>
+
+                            <a
+                                href="{{ route('transactions.history') }}"
+                                class="inline-flex items-center rounded-xl border border-white/25 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
+                            >
+                                Riwayat Transaksi
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 {{-- Ornamen hijau --}}
-                <div class="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full border border-emerald-200/70"></div>
-                <div class="pointer-events-none absolute -right-4 -top-10 h-48 w-48 rounded-full border border-emerald-200/50"></div>
-                <div class="pointer-events-none absolute -bottom-24 right-24 h-52 w-52 rounded-full bg-emerald-100/40"></div>
-                <div class="pointer-events-none absolute right-10 top-10 h-4 w-4 rounded-full bg-emerald-400/40"></div>
+                <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10"></div>
+                <div class="pointer-events-none absolute -right-8 -top-8 h-48 w-48 rounded-full border border-white/10"></div>
+                <div class="pointer-events-none absolute -bottom-28 right-28 h-64 w-64 rounded-full bg-white/[0.05]"></div>
+                <div class="pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-white/[0.04]"></div>
             </section>
 
             {{-- KPI --}}
@@ -92,7 +110,7 @@
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
 
                     {{-- Omzet --}}
-                    <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-200 hover:shadow-md">
+                    <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <p class="text-sm font-medium text-gray-500">
@@ -115,7 +133,7 @@
                     </div>
 
                     {{-- Transaksi --}}
-                    <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-200 hover:shadow-md">
+                    <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <p class="text-sm font-medium text-gray-500">
@@ -142,7 +160,7 @@
                     </div>
 
                     {{-- Produk --}}
-                    <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-200 hover:shadow-md">
+                    <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <p class="text-sm font-medium text-gray-500">
@@ -169,7 +187,7 @@
                     </div>
 
                     {{-- Kategori --}}
-                    <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-200 hover:shadow-md">
+                    <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <p class="text-sm font-medium text-gray-500">
@@ -196,7 +214,7 @@
                     </div>
 
                     {{-- Stok Menipis --}}
-                    <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-200 hover:shadow-md">
+                    <div class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <p class="text-sm font-medium text-gray-500">
@@ -216,7 +234,7 @@
                         @if ($lowStockCount > 0)
                             <a
                                 href="{{ route('products.index') }}"
-                                class="mt-4 inline-flex items-center text-sm font-semibold text-amber-700 hover:text-amber-900"
+                                class="mt-4 inline-flex items-center text-sm font-semibold text-amber-700 transition hover:text-amber-900"
                             >
                                 Periksa stok
                                 <span class="ml-1">→</span>
@@ -232,7 +250,7 @@
             </section>
 
             {{-- Transaksi Terbaru --}}
-            <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <section class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
                 <div class="flex flex-col gap-3 border-b border-gray-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                     <div>
                         <h2 class="font-bold text-gray-900">
@@ -345,7 +363,7 @@
 
                         <a
                             href="{{ route('transactions.index') }}"
-                            class="mt-5 inline-flex items-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow"
+                            class="mt-5 inline-flex items-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow-md"
                         >
                             Buat transaksi
                         </a>
@@ -370,7 +388,7 @@
                     {{-- Kasir --}}
                     <a
                         href="{{ route('transactions.index') }}"
-                        class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
+                        class="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
                     >
                         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-700">
                             ＋
@@ -394,7 +412,7 @@
                     {{-- Riwayat --}}
                     <a
                         href="{{ route('transactions.history') }}"
-                        class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
+                        class="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
                     >
                         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-700">
                             ◷
@@ -418,7 +436,7 @@
                     {{-- Produk --}}
                     <a
                         href="{{ route('products.index') }}"
-                        class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
+                        class="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
                     >
                         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-700">
                             ▦
@@ -442,7 +460,7 @@
                     {{-- Kategori --}}
                     <a
                         href="{{ route('categories.index') }}"
-                        class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
+                        class="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
                     >
                         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-700">
                             ▤
@@ -466,7 +484,7 @@
                     {{-- Tim Kasir --}}
                     <a
                         href="{{ route('cashiers.index') }}"
-                        class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
+                        class="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
                     >
                         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-xl text-emerald-700">
                             ♙
@@ -491,7 +509,7 @@
             </section>
 
             {{-- Status Operasional --}}
-            <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <section class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
                 <div class="flex flex-col gap-3 border-b border-gray-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                     <div>
                         <h2 class="font-bold text-gray-900">
@@ -558,7 +576,7 @@
             </section>
 
             {{-- Informasi Bisnis --}}
-            <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <section class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
                 <div class="border-b border-gray-100 px-5 py-5 sm:px-6">
                     <h2 class="font-bold text-gray-900">
                         Informasi Bisnis
@@ -595,7 +613,7 @@
             </section>
 
             <p class="pb-2 text-center text-xs text-gray-400">
-                Dashboard Owner · Kasir App
+                Dashboard Owner · KasirApp
             </p>
 
         </div>

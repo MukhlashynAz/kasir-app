@@ -1,39 +1,200 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
+    <div class="min-h-screen flex items-center justify-center px-6 py-12 bg-white relative overflow-hidden">
 
-        <!-- Password Reset Token -->
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
+        {{-- Background Glow --}}
+        <div class="absolute -top-32 -left-32 w-80 h-80 rounded-full bg-green-100/60 blur-3xl"></div>
+        <div class="absolute -bottom-40 -right-32 w-96 h-96 rounded-full bg-emerald-100/60 blur-3xl"></div>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="relative z-10 w-full max-w-md">
+
+            {{-- Logo --}}
+            <div class="text-center mb-8">
+                <a href="/" class="inline-flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-green-600 flex items-center justify-center shadow-lg shadow-green-600/20">
+                        <svg
+                            class="w-6 h-6 text-white"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2
+                                   3 .895 3 2-1.343 2-3 2m0-8c1.11 0
+                                   2.08.402 2.599 1M12 8V7m0 1v8m0
+                                   0v1m0-1c-1.11 0-2.08-.402-2.599-1
+                                   M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                            />
+                        </svg>
+                    </div>
+
+                    <div class="text-left">
+                        <div class="text-2xl font-bold tracking-tight text-gray-900">
+                            Kasir<span class="text-green-600">App</span>
+                        </div>
+
+                        <div class="text-[9px] uppercase tracking-[0.18em] text-gray-400">
+                            Smart Business Solution
+                        </div>
+                    </div>
+                </a>
+
+                <h1 class="mt-8 text-2xl font-bold text-gray-900">
+                    Reset Password
+                </h1>
+
+                <p class="mt-2 text-sm leading-6 text-gray-500">
+                    Buat password baru untuk mendapatkan kembali akses ke akun Anda.
+                </p>
+            </div>
+
+            {{-- Reset Card --}}
+            <div class="rounded-2xl border border-gray-100 bg-white p-7 shadow-xl shadow-gray-200/60 sm:p-8">
+
+                {{-- Info --}}
+                <div class="mb-6 flex items-start gap-3 rounded-xl border border-green-100 bg-green-50 px-4 py-4">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-green-100 text-green-600">
+                        <svg
+                            class="h-5 w-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-7a6 6 0 00-12 0v7a2 2 0 002 2zm10-9V9a4 4 0 00-8 0v1h8z"
+                            />
+                        </svg>
+                    </div>
+
+                    <p class="text-sm leading-6 text-green-700">
+                        Gunakan password baru yang kuat dan mudah Anda ingat.
+                    </p>
+                </div>
+
+                <form method="POST" action="{{ route('password.store') }}" class="space-y-5">
+                    @csrf
+
+                    {{-- Password Reset Token --}}
+                    <input
+                        type="hidden"
+                        name="token"
+                        value="{{ $request->route('token') }}"
+                    >
+
+                    {{-- Email --}}
+                    <div>
+                        <x-input-label
+                            for="email"
+                            :value="__('Email')"
+                            class="text-gray-700"
+                        />
+
+                        <x-text-input
+                            id="email"
+                            class="block mt-2 w-full rounded-xl border-gray-200 bg-gray-50 focus:border-green-500 focus:ring-green-500"
+                            type="email"
+                            name="email"
+                            :value="old('email', $request->email)"
+                            required
+                            autofocus
+                            autocomplete="username"
+                            placeholder="Masukkan email"
+                        />
+
+                        <x-input-error
+                            :messages="$errors->get('email')"
+                            class="mt-2"
+                        />
+                    </div>
+
+                    {{-- Password --}}
+                    <div>
+                        <x-input-label
+                            for="password"
+                            :value="__('Password')"
+                            class="text-gray-700"
+                        />
+
+                        <x-text-input
+                            id="password"
+                            class="block mt-2 w-full rounded-xl border-gray-200 focus:border-green-500 focus:ring-green-500"
+                            type="password"
+                            name="password"
+                            required
+                            autocomplete="new-password"
+                            placeholder="Masukkan password baru"
+                        />
+
+                        <x-input-error
+                            :messages="$errors->get('password')"
+                            class="mt-2"
+                        />
+                    </div>
+
+                    {{-- Confirm Password --}}
+                    <div>
+                        <x-input-label
+                            for="password_confirmation"
+                            :value="__('Confirm Password')"
+                            class="text-gray-700"
+                        />
+
+                        <x-text-input
+                            id="password_confirmation"
+                            class="block mt-2 w-full rounded-xl border-gray-200 focus:border-green-500 focus:ring-green-500"
+                            type="password"
+                            name="password_confirmation"
+                            required
+                            autocomplete="new-password"
+                            placeholder="Ulangi password baru"
+                        />
+
+                        <x-input-error
+                            :messages="$errors->get('password_confirmation')"
+                            class="mt-2"
+                        />
+                    </div>
+
+                    {{-- Submit --}}
+                    <button
+                        type="submit"
+                        class="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-green-600/20 transition hover:-translate-y-0.5 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                    >
+                        <svg
+                            class="h-4 w-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-7a6 6 0 00-12 0v7a2 2 0 002 2zm10-9V9a4 4 0 00-8 0v1h8z"
+                            />
+                        </svg>
+
+                        Reset Password
+                    </button>
+
+                </form>
+            </div>
+
+            {{-- Back --}}
+            <div class="mt-6 text-center">
+                <a
+                    href="{{ route('login') }}"
+                    class="text-sm text-gray-500 transition hover:text-green-600"
+                >
+                    ← Kembali ke halaman login
+                </a>
+            </div>
+
         </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
-    </form>
+    </div>
 </x-guest-layout>
