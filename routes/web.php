@@ -1,5 +1,6 @@
 <?php
 
+use App\Exports\TransactionReportExport;
 use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\Auth\PasswordSetupController;
 use App\Http\Controllers\CashierController;
@@ -9,7 +10,9 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TransactionController;
 use App\Models\Transaction;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Maatwebsite\Excel\Facades\Excel;
 
 Route::get('/', function () {
     return view('welcome');
@@ -209,6 +212,104 @@ Route::middleware([
         '/reports',
         [ReportController::class, 'index']
     )->name('reports.index');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Export Laporan Excel
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get(
+        '/reports/export',
+        function (Request $request) {
+            $startDate = $request->input(
+                'start_date',
+                now()->startOfMonth()->toDateString()
+            );
+
+            $endDate = $request->input(
+                'end_date',
+                now()->toDateString()
+            );
+
+            if ($startDate > $endDate) {
+                [$startDate, $endDate] = [
+                    $endDate,
+                    $startDate,
+                ];
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | Nama File
+            |--------------------------------------------------------------------------
+            */
+
+            // 1 hari
+            if ($startDate === $endDate) {
+                $fileName =
+                    "Laporan-Penjualan-{$startDate}.xlsx";
+            }
+
+            // 1 bulan penuh
+            elseif (
+                date('Y-m', strtotime($startDate)) ===
+                date('Y-m', strtotime($endDate)) &&
+                date('d', strtotime($startDate)) === '01' &&
+                date('d', strtotime($endDate)) ===
+                date(
+                    'd',
+                    strtotime(
+                        date(
+                            'Y-m-t',
+                            strtotime($endDate)
+                        )
+                    )
+                )
+            ) {
+                $months = [
+                    1 => 'Januari',
+                    2 => 'Februari',
+                    3 => 'Maret',
+                    4 => 'April',
+                    5 => 'Mei',
+                    6 => 'Juni',
+                    7 => 'Juli',
+                    8 => 'Agustus',
+                    9 => 'September',
+                    10 => 'Oktober',
+                    11 => 'November',
+                    12 => 'Desember',
+                ];
+
+                $monthName = $months[
+                    (int) date(
+                        'm',
+                        strtotime($startDate)
+                    )
+                ];
+
+                $year = date(
+                    'Y',
+                    strtotime($startDate)
+                );
+
+                $fileName =
+                    "Laporan-Penjualan-{$monthName}-{$year}.xlsx";
+            }
+
+            // Custom range
+            else {
+                $fileName =
+                    "Laporan-Penjualan-{$startDate}-sd-{$endDate}.xlsx";
+            }
+
+            return Excel::download(
+                new TransactionReportExport($request),
+                $fileName
+            );
+        }
+    )->name('reports.export');
 });
 
 

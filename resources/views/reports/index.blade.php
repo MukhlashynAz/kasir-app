@@ -57,6 +57,38 @@
 
         $maxDailyRevenue = $dailySales->max('total') ?: 1;
         $maxDailyTransactions = $dailySales->max('transaction_count') ?: 1;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Tentukan preset berdasarkan tanggal aktif
+        |--------------------------------------------------------------------------
+        */
+
+        $today = now()->toDateString();
+        $yesterday = now()->subDay()->toDateString();
+
+        $weekStart = now()->startOfWeek()->toDateString();
+        $weekEnd = now()->endOfWeek()->toDateString();
+
+        $monthStart = now()->startOfMonth()->toDateString();
+        $monthEnd = now()->toDateString();
+
+        $lastMonthStart = now()->subMonth()->startOfMonth()->toDateString();
+        $lastMonthEnd = now()->subMonth()->endOfMonth()->toDateString();
+
+        $selectedPeriod = 'custom';
+
+        if ($startDate === $today && $endDate === $today) {
+            $selectedPeriod = 'today';
+        } elseif ($startDate === $yesterday && $endDate === $yesterday) {
+            $selectedPeriod = 'yesterday';
+        } elseif ($startDate === $weekStart && $endDate === $weekEnd) {
+            $selectedPeriod = 'this_week';
+        } elseif ($startDate === $monthStart && $endDate === $monthEnd) {
+            $selectedPeriod = 'this_month';
+        } elseif ($startDate === $lastMonthStart && $endDate === $lastMonthEnd) {
+            $selectedPeriod = 'last_month';
+        }
     @endphp
 
     <div class="relative min-h-screen overflow-hidden bg-gray-50 py-8 sm:py-10">
@@ -97,7 +129,7 @@
                             </h3>
 
                             <p class="mt-0.5 text-sm text-gray-500">
-                                Pilih tanggal untuk melihat performa penjualan.
+                                Pilih periode untuk melihat atau mengunduh laporan penjualan.
                             </p>
                         </div>
 
@@ -110,44 +142,102 @@
                     <form
                         method="GET"
                         action="{{ route('reports.index') }}"
-                        class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
+                        class="space-y-5"
+                        id="report-filter-form"
                     >
 
+                        {{-- Preset Periode --}}
                         <div>
+
                             <label
-                                for="start_date"
+                                for="period"
                                 class="mb-2 block text-sm font-semibold text-gray-700"
                             >
-                                Dari tanggal
+                                Pilih Periode
                             </label>
 
-                            <input
-                                id="start_date"
-                                name="start_date"
-                                type="date"
-                                value="{{ $startDate }}"
-                                class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
+                            <select
+                                id="period"
+                                name="period"
+                                class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:max-w-md"
                             >
+                                <option value="today" @selected($selectedPeriod === 'today')>
+                                    Hari Ini
+                                </option>
+
+                                <option value="yesterday" @selected($selectedPeriod === 'yesterday')>
+                                    Kemarin
+                                </option>
+
+                                <option value="this_week" @selected($selectedPeriod === 'this_week')>
+                                    Minggu Ini
+                                </option>
+
+                                <option value="this_month" @selected($selectedPeriod === 'this_month')>
+                                    Bulan Ini
+                                </option>
+
+                                <option value="last_month" @selected($selectedPeriod === 'last_month')>
+                                    Bulan Lalu
+                                </option>
+
+                                <option value="custom" @selected($selectedPeriod === 'custom')>
+                                    Custom
+                                </option>
+                            </select>
+
                         </div>
 
-                        <div>
-                            <label
-                                for="end_date"
-                                class="mb-2 block text-sm font-semibold text-gray-700"
-                            >
-                                Sampai tanggal
-                            </label>
+                        {{-- Custom Date --}}
+                        <div
+                            id="custom-date-wrapper"
+                            class="{{ $selectedPeriod === 'custom' ? '' : 'hidden' }}"
+                        >
 
-                            <input
-                                id="end_date"
-                                name="end_date"
-                                type="date"
-                                value="{{ $endDate }}"
-                                class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
-                            >
+                            <div class="grid gap-5 sm:grid-cols-2">
+
+                                <div>
+                                    <label
+                                        for="start_date"
+                                        class="mb-2 block text-sm font-semibold text-gray-700"
+                                    >
+                                        Dari tanggal
+                                    </label>
+
+                                    <input
+                                        id="start_date"
+                                        name="start_date"
+                                        type="date"
+                                        value="{{ $startDate }}"
+                                        class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                    >
+                                </div>
+
+                                <div>
+                                    <label
+                                        for="end_date"
+                                        class="mb-2 block text-sm font-semibold text-gray-700"
+                                    >
+                                        Sampai tanggal
+                                    </label>
+
+                                    <input
+                                        id="end_date"
+                                        name="end_date"
+                                        type="date"
+                                        value="{{ $endDate }}"
+                                        class="block w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                                    >
+                                </div>
+
+                            </div>
+
                         </div>
 
-                        <div class="lg:col-span-2">
+                        {{-- Actions --}}
+                        <div class="flex flex-col gap-3 pt-1 sm:flex-row">
+
+                            {{-- Terapkan Filter --}}
                             <button
                                 type="submit"
                                 class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 sm:w-auto"
@@ -169,6 +259,33 @@
 
                                 Terapkan Filter
                             </button>
+
+                            {{-- Download Excel --}}
+                            <a
+                                href="{{ route('reports.export', [
+                                    'start_date' => $startDate,
+                                    'end_date' => $endDate,
+                                ]) }}"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-700 shadow-sm transition hover:bg-emerald-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 sm:w-auto"
+                            >
+                                <svg
+                                    class="h-4 w-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 3v12m0 0l4-4m-4 4l-4-4M5 21h14a2 2 0 002-2v-3M5 21a2 2 0 01-2-2v-3"
+                                    />
+                                </svg>
+
+                                Download Excel
+                            </a>
+
                         </div>
 
                     </form>
@@ -821,6 +938,7 @@
                         <p class="mt-1 text-xs text-gray-400">
                             Produk akan muncul setelah transaksi berhasil.
                         </p>
+
                     </div>
 
                 @endif
@@ -830,5 +948,110 @@
         </div>
 
     </div>
+
+    {{-- Period Selector --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const period = document.getElementById('period');
+            const customWrapper = document.getElementById('custom-date-wrapper');
+
+            const startDate = document.getElementById('start_date');
+            const endDate = document.getElementById('end_date');
+
+            function formatDate(date) {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+
+                return `${year}-${month}-${day}`;
+            }
+
+            function updateCustomVisibility() {
+
+                if (period.value === 'custom') {
+                    customWrapper.classList.remove('hidden');
+                } else {
+                    customWrapper.classList.add('hidden');
+                }
+
+            }
+
+            period.addEventListener('change', function () {
+
+                const selected = this.value;
+                const today = new Date();
+
+                if (selected === 'today') {
+
+                    const date = formatDate(today);
+
+                    startDate.value = date;
+                    endDate.value = date;
+
+                } else if (selected === 'yesterday') {
+
+                    const date = new Date(today);
+                    date.setDate(date.getDate() - 1);
+
+                    const formatted = formatDate(date);
+
+                    startDate.value = formatted;
+                    endDate.value = formatted;
+
+                } else if (selected === 'this_week') {
+
+                    const date = new Date(today);
+                    const day = date.getDay();
+
+                    const mondayOffset = day === 0 ? -6 : 1 - day;
+
+                    const monday = new Date(date);
+                    monday.setDate(date.getDate() + mondayOffset);
+
+                    const sunday = new Date(monday);
+                    sunday.setDate(monday.getDate() + 6);
+
+                    startDate.value = formatDate(monday);
+                    endDate.value = formatDate(sunday);
+
+                } else if (selected === 'this_month') {
+
+                    const firstDay = new Date(
+                        today.getFullYear(),
+                        today.getMonth(),
+                        1
+                    );
+
+                    startDate.value = formatDate(firstDay);
+                    endDate.value = formatDate(today);
+
+                } else if (selected === 'last_month') {
+
+                    const firstDay = new Date(
+                        today.getFullYear(),
+                        today.getMonth() - 1,
+                        1
+                    );
+
+                    const lastDay = new Date(
+                        today.getFullYear(),
+                        today.getMonth(),
+                        0
+                    );
+
+                    startDate.value = formatDate(firstDay);
+                    endDate.value = formatDate(lastDay);
+
+                }
+
+                updateCustomVisibility();
+
+            });
+
+            updateCustomVisibility();
+
+        });
+    </script>
 
 </x-app-layout>
